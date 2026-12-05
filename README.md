@@ -24,9 +24,9 @@ All headlines were checked against reports dated 4 December 2026.
 
 ## How it works
 
-`build_frontpage.py` (Python 3, Pillow) composes `entry.png`
-(1024×1024) from the photorealistic hero photograph `hero.png`:
-masthead, lead headline, hero photo with caption, deck, four
+`entry.png` (1024×1024) is a one-page newspaper front page, composed
+offline (Python 3, Pillow) from the photorealistic hero photograph
+`hero.png`: masthead, lead headline, hero photo with caption, deck, four
 secondary stories in two columns, an IN BRIEF band, and a footer.
 `main.ts` (Node 22) copies `entry.png` to `$MAKEFUN_OUTPUT_DIR`
 (default `/output/entry.png`). The program runs offline and is
