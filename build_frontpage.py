@@ -7,7 +7,6 @@ two columns, an IN BRIEF band, footer. All story text was checked against
 reports dated 4 December 2026.
 Deterministic: same bytes every run.
 """
-import textwrap
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -105,7 +104,8 @@ def main():
     # --- hero photograph ---
     hero = Image.open(HERE / "hero.png").convert("RGB")
     hw, hh = 952, 232
-    # centre-crop to the target aspect, favouring the upper half
+    # centre-crop to the target aspect, favouring the upper third so the
+    # ladders and smoke stay in frame
     scale = max(hw / hero.width, hh / hero.height)
     nw, nh = int(hero.width * scale + 0.5), int(hero.height * scale + 0.5)
     hero = hero.resize((nw, nh), Image.LANCZOS)
